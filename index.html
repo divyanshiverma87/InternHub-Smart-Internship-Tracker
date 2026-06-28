@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternHub | Smart Internship Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="icon" href="assets/favicon.ico">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= Sidebar ================= -->
+
+    <aside>
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                IH
+            </div>
+
+            <h1>InternHub</h1>
+
+            <p>Track. Apply. Succeed</p>
+
+        </div>
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+            <ul>
+
+                <li>
+                    <a href="#" class="active" aria-label="Dashboard">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" aria-label="Applications">
+                        <i class="fa-solid fa-briefcase"></i>
+                        Applications
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" aria-label="Analytics">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" aria-label="Settings">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- User Profile -->
+
+        <div class="user-profile">
+
+            <div class="avatar">
+                DV
+            </div>
+
+            <div class="user-info">
+
+                <h2>Divyanshi Verma</h2>
+
+                <p>Aspiring Software Engineer</p>
+
+                <span class="profile-badge">
+                    Looking for Internship
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+
+        <div class="logout">
+
+            <button type="button" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+    <div id="toast" class="toast">
+        Internship Saved Successfully!
+    </div>
+
+
+    <main>
+
+        <!-- Header -->
+
+        <header>
+
+            <div class="left-side">
+
+                <h1>Good Morning, Divyanshi.</h1>
+
+                <p>
+                    Track your internships, interviews, and offers from one place.
+                </p>
+
+            </div>
+
+            <div class="right-side">
+
+                <div class="header-icons">
+
+                    <button type="button" class="icon-btn" id="dark-btn">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <button type="button" class="icon-btn" id="light-btn">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Statistics -->
+
+        <section class="stats-section">
+
+            <div class="stats-container">
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                    <h2 id="applications-count">0</h2>
+
+                    <p>Applications</p>
+
+                </div>
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                    <h2 id="interviews-count">0</h2>
+
+                    <p>Interviews</p>
+
+                </div>
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <h2 id="selected-count">0</h2>
+
+                    <p>Selected</p>
+
+                </div>
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    <h2 id="rejected-count">0</h2>
+
+                    <p>Rejected</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Search -->
+
+        <section class="search-section">
+
+            <div class="search-container">
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search company or role...">
+
+                    <select id="sort">
+                    <option value="default">Sort By</option>
+                    <option value="deadline">Deadline</option>
+                    <option value="company">Company</option>
+                    <option value="status">Status</option>
+                    </select>
+
+                <button
+                    type="button"
+                    id="export-btn"
+                    class="export-btn">
+
+                    <i class="fa-solid fa-download"></i>
+
+                        Export CSV
+
+                </button>
+
+                <button
+                    type="button"
+                    class="add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Internship
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Form -->
+
+        <section class="form-section">
+
+            <div class="form-container">
+
+                <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    placeholder="Company">
+
+                <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    placeholder="Role">
+
+                <select
+                    id="status"
+                    name="status">
+
+                    <option>Applied</option>
+                    <option>Interview</option>
+                    <option>Selected</option>
+                    <option>Rejected</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="deadline"
+                    name="deadline">
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="Location">
+
+                <button
+                    type="button"
+                    id="save-btn"
+                    class="save-btn">
+
+                    Save Internship
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Table -->
+
+        <section class="table-section">
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Deadline</th>
+                            <th>Location</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="internship-list">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+    <footer class="footer">
+
+    <p>
+        Developed by Divyanshi Verma ❤️ | InternHub © 2026
+    </p>
+
+    </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
